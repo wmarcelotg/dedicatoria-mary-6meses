@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Para Mary ❤️ | 6 Meses Juntos</title>
+  <meta name="description" content="Página romántica con juegos, frases y música para celebrar 6 meses con Mary" />
+  <style>
+    :root{
+      --rosa:#ff6fa6;--fucsia:#ff2d88;--morado:#7b2cbf;--lila:#f7e8ff;--dorado:#ffcf5c;--oscuro:#1a0724;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;font-family: "Poppins", system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:#2b1640;background:linear-gradient(135deg,var(--lila),#ffe6f1 60%,#fff);
+      overflow-x:hidden;
+    }
+    header.hero{position:relative;min-height:95vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:64px 24px}
+    .glass{backdrop-filter: blur(8px);background: rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.6);box-shadow:0 20px 60px rgba(142, 57, 125, .25);border-radius:24px}
+    .hero-card{max-width:980px;padding:28px 24px 20px}
+    h1{font-size:clamp(28px, 6vw, 56px);line-height:1.08;margin:12px 0;color:var(--oscuro)}
+    .subtitle{font-size:clamp(16px,3.5vw,22px);opacity:.9}
+    .badges{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+    .badge{padding:8px 14px;border-radius:999px;background:linear-gradient(90deg,var(--rosa),var(--fucsia));color:white;font-weight:600;font-size:14px;box-shadow:0 8px 20px rgba(255,0,128,.18)}
+    .controls{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:18px 0}
+    button, .btn{cursor:pointer;border:none;border-radius:14px;padding:12px 18px;font-weight:700;letter-spacing:.3px}
+    .btn-primary{background:linear-gradient(90deg,var(--fucsia),var(--morado));color:#fff;box-shadow:0 10px 30px rgba(123,44,191,.25)}
+    .btn-ghost{background:#fff;color:var(--morado);border:2px solid #eed6ff}
+    .tiny{font-size:12px;opacity:.8}
+    /* Secciones */
+    main{padding:12px}
+    section{max-width:1100px;margin:40px auto}
+    .section-card{padding:22px;border-radius:22px}
+    .section-title{font-size:clamp(22px,4.5vw,34px);margin:0 0 10px;color:var(--oscuro)}
+    .section-sub{margin:2px 0 14px;color:#5b4373}
+    /* Frases */
+    .frases-wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+    .frase{background:#fff;border-radius:20px;padding:16px 14px;border:1px solid #f0d9ff;box-shadow:0 12px 30px rgba(123,44,191,.08);position:relative}
+    .frase .tag{position:absolute;right:12px;top:10px;background:#ffe7f2;color:#b80e64;border-radius:999px;padding:2px 10px;font-size:11px;font-weight:700}
+    /* Dinámicas */
+    .dyn-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+    .dyn{background:#fff;border:1px solid #f0d9ff;border-radius:20px;padding:16px;box-shadow:0 10px 28px rgba(123,44,191,.08)}
+    .dyn h3{margin:6px 0 10px}
+    /* Juego atrapa corazones */
+    #game{background:linear-gradient(180deg,#fff,#ffe8f6);height:320px;border-radius:18px;position:relative;overflow:hidden;border:1px dashed #ffc2dc}
+    #score{font-weight:800}
+    /* Carta máquina de escribir */
+    .typewriter{background:#fff;border:1px solid #f0d9ff;border-radius:20px;padding:16px;min-height:120px}
+    .typewriter p{white-space:pre-wrap}
+    /* Footer */
+    footer{padding:40px 14px 80px;text-align:center;color:#6a4b86}
+    /* Corazones flotando - fondo */
+    .floating{pointer-events:none;position:fixed;inset:0;overflow:hidden;z-index:-1}
+    .heart{position:absolute;width:14px;height:14px;transform:rotate(45deg);animation:float linear infinite;opacity:.75}
+    .heart::before,.heart::after{content:"";position:absolute;width:14px;height:14px;background:inherit;border-radius:50%}
+    .heart::before{left:-7px}
+    .heart::after{top:-7px}
+    @keyframes float{to{transform:translateY(-110vh) rotate(45deg)}}
+    /* Utilidades y móvil */
+    .muted{opacity:.8}
+    .grid-2{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}
+    @media (max-width:860px){.grid-2{grid-template-columns:1fr}}
+    @media (max-width:520px){
+      .controls{flex-direction:column}
+      .controls .btn-primary,.controls .btn-ghost, .controls button{width:100%}
+      .section-card{padding:16px}
+      .dyn-grid{grid-template-columns:1fr}
+      .frases-wrap{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <div class="floating" id="floating"></div>
+  <header class="hero">
+    <div class="hero-card glass">
+      <div class="badges">
+        <span class="badge">6 meses contigo 💞</span>
+        <span class="badge">Mary + Yo = ∞</span>
+        <span class="badge">Hecho con amor</span>
+      </div>
+      <h1>Para <span style="background:linear-gradient(90deg,var(--fucsia),var(--morado));-webkit-background-clip:text;background-clip:text;color:transparent">Mary</span>:
+        nuestra página romántica ✨</h1>
+      <p class="subtitle">Juegos, mensajes y sorpresas para celebrar nuestro medio año juntos. Dale a <b>Reproducir</b> para activar la música y empezar la magia. 🎶</p>
+
+      <div class="controls">
+        <button id="playBtn" class="btn-primary">▶️ Reproducir canción</button>
+        <button id="phraseBtn" class="btn-ghost">💌 Dame una frase</button>
+        <p id="randomPhrase" style="margin-top:15px; font-size:1.2em; font-weight:bold; color:#d63384;"></p>
+      </div>
+      <p class="tiny muted">Si no suena la música, tu navegador necesita que presione el botón de Reproducir primero.</p>
+      <audio id="song" src="dedica.mp3" preload="auto" loop></audio>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <div class="section-card glass">
+        <h2 class="section-title">Frase del momento</h2>
+        <p class="section-sub">Cada clic es un suspiro nuevo 💗</p>
+        <div id="fraseActual" class="frase" style="font-size:18px"></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-card glass">
+        <h2 class="section-title">Dinámicas para nosotros</h2>
+        <p class="section-sub">Juguemos y sigamos sumando recuerdos 💫</p>
+
+        <div class="dyn-grid">
+          <!-- Dinámica 1: Ruleta de Frases -->
+          <div class="dyn">
+            <h3>🎲 Ruleta de frases</h3>
+            <p class="muted">Gira y dedícame lo que salga. ¡Suerte del corazón!</p>
+            <button class="btn-primary" onclick="ruleta()">Girar</button>
+            <div id="ruletaOut" style="margin-top:10px;font-weight:700"></div>
+          </div>
+
+          <!-- Dinámica 3: Juego atrapa corazones -->
+          <div class="dyn">
+            <h3>💘 Atrapa corazones</h3>
+            <p class="muted">Tienes 30 segundos. ¡Haz clic en todos los corazones que puedas!</p>
+            <div style="display:flex;gap:8px;align-items:center;margin:6px 0 10px">
+              <button class="btn-primary" onclick="startGame()">Iniciar</button>
+              <span>Puntaje: <span id="score">0</span></span>
+              <span style="margin-left:auto">Tiempo: <span id="timeLeft">0</span>s</span>
+            </div>
+            <div id="game"></div>
+          </div>
+
+          <!-- Dinámica 4: Carta con máquina de escribir -->
+          <div class="dyn">
+            <h3>💌 Cartita para ti</h3>
+            <div class="typewriter" id="carta"></div>
+          </div>
+
+          <!-- Dinámica 5: Mensajes sorpresa -->
+          <div class="dyn">
+            <h3>🎁 Mensajes sorpresa</h3>
+            <details class="frase"><summary><b>Razón #1</b> por la que te amo</summary>Tu risa ilumina mi día.</details>
+            <details class="frase"><summary><b>Razón #2</b> por la que te amo</summary>Haces sencillo lo difícil.</details>
+            <details class="frase"><summary><b>Razón #3</b> por la que te amo</summary>Todo es mejor contigo.</details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-card glass">
+        <h2 class="section-title">Frases para ti Mi Amor</h2>
+        <p class="section-sub">Más que palabras, promesas pequeñas de cada día ✍️</p>
+        <div class="frases-wrap" id="frasesLista"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Hecho con ❤️ para ti Mary · Hoy y siempre · <span id="timer"></span>
+  </footer>
+
+  <!-- SCRIPT ÚNICO (toda la lógica) -->
+  <script>
+    // Elementos
+    const song = document.getElementById('song');
+    const playBtn = document.getElementById('playBtn');
+    const phraseBtn = document.getElementById('phraseBtn');
+    const randomPhraseP = document.getElementById('randomPhrase');
+    const fraseActual = document.getElementById('fraseActual');
+    const lista = document.getElementById('frasesLista');
+    const game = document.getElementById('game');
+    const floating = document.getElementById('floating');
+
+    // ===== Frases (lista grande) =====
+    const frases = [
+      "Contigo todo tiene sentido.",
+      "Eres mi lugar favorito.",
+      "Tu risa es mi canción preferida.",
+      "Quiero futuros contigo, no finales.",
+      "Tu mano encaja perfecto en la mía.",
+      "Eres mi casualidad más bonita.",
+      "Gracias por existir, Mary.",
+      "Eres hogar aunque estemos lejos.",
+      "Siempre es hoy si estoy contigo.",
+      "Tu mirada es mi paz.",
+      "Te elijo en mis planes y en mis improvisaciones.",
+      "Eres mi cuento favorito sin punto final.",
+      "A tu lado todo brilla más.",
+      "Tus abrazos arreglan mis días.",
+      "Me gustas con calma y con prisa.",
+      "Eres el sí que no dudo.",
+      "Mi suerte se escribe con tu nombre.",
+      "Me haces querer ser mejor.",
+      "Tus besos son mi lugar seguro.",
+      "Amarte es mi plan de vida.",
+      "Si es contigo, voy.",
+      "Eres mi mensaje favorito del día.",
+      "Tus detalles me enamoran diario.",
+      "Eres poesía en días comunes.",
+      "Mi corazón late a tu ritmo.",
+      "Somos un nosotros que me encanta.",
+      "Tu voz es mi pausa favorita.",
+      "Gracias por estos 6 meses de magia.",
+      "Prometo cuidarte hoy y siempre.",
+      "Tu sonrisa me salva.",
+      "Contigo aprendí el verdadero abrazo.",
+      "Me haces creer en lo bonito.",
+      "Cada día contigo es un regalo.",
+      "Eres la razón de mis canciones.",
+      "Quiero meriendas y mañanas contigo.",
+      "Nuestra historia me tiene feliz.",
+      "Tus ojitos, mi debilidad.",
+      "Lo nuestro late fuerte.",
+      "Te pienso y todo mejora.",
+      "Eres mi persona favorita del mundo.",
+      "Qué suerte tenerte, Mary.",
+      "Me enamoras sin intentarlo.",
+      "Nuestro amor es mi lugar seguro.",
+      "Tú y yo, equipo para siempre.",
+      "Te vuelves mi mejor día.",
+      "Me haces extrañarte incluso estando a tu lado.",
+      "Eres mi siempre.",
+      "Me encantas de todas las formas.",
+      "Gracias por tanto, perdón por tan poquito.",
+      "Eres mi coincidencia favorita.",
+      "Tu ternura es mi perdición.",
+      "Mi café sabe mejor contigo.",
+      "Mi futuro te incluye.",
+      "A tu lado soy hogar.",
+      "Tus manos cuentan historias en mi piel.",
+      "Eres mi sol en días nublados.",
+      "No me sueltes nunca.",
+      "Me haces creer en los para siempre.",
+      "Eres abrazo, risa y paz.",
+      "Tus besos son mi punto débil.",
+      "Tú, yo y todas las tardes.",
+      "Me das ganas de todo.",
+      "Eres mi aventura favorita.",
+      "Quiero cotidianidades contigo.",
+      "Gracias por elegirme.",
+      "Nuestro amor se siente bonito.",
+      "Te pienso y sonrío.",
+      "Tu nombre me sabe a hogar.",
+      "Eres mi milagro de todos los días.",
+      "Quiero multiplicar domingos contigo.",
+      "Te amo sin pausa y con razón.",
+      "Mi mundo eres tú.",
+      "Contigo quiero todo.",
+      "Eres la canción que no se va.",
+      "Me importas más que el sueño.",
+      "Te miro y me late fuerte el alma.",
+      "Tus te quieros son mi lenguaje favorito.",
+      "Qué bonito encontrarte.",
+      "Eres el final feliz de mis días.",
+      "Mi lugar favorito es tu abrazo.",
+      "El tiempo contigo vuela y se disfruta.",
+      "Te quiero en mis planes a largo y corto plazo.",
+      "Gracias por cada detalle pequeñito.",
+      "Eres mi hoy preferido.",
+      "Prometo reírnos incluso en los días grises.",
+      "Tu amor me queda perfecto.",
+      "Juntos todo tiene otro color.",
+      "Te elijo incluso cuando me despierto.",
+      "Eres la paz que buscaba.",
+      "Tu sonrisa es mi superpoder.",
+      "Amarte es mi decisión favorita.",
+      "Me haces feliz sin manual.",
+      "Tu voz me arrulla el corazón.",
+      "Eres la razón por la que creo en la suerte.",
+      "Nuestro amor es mi mejor historia.",
+      "Gracias por 6 meses y por todos los que vienen.",
+      "Cada abrazo tuyo vale por mil palabras.",
+      "Con tus besos aprendí el idioma del amor.",
+      "Cuando dices mi nombre, se ordena el mundo.",
+      "Si tengo tu mano, no tengo miedo a nada.",
+      "Eres mi coincidencia que quiero repetir.",
+      "Tu risa espanta mis miedos.",
+      "Lo sencillo contigo es perfecto.",
+      "Quiero atardeceres y amaneceres contigo.",
+      "Me basta tu mirada para estar bien.",
+      "Tu amor me queda exactamente a la talla.",
+      "A tu lado me siento en casa.",
+      "Gracias por cada minuto a tu lado.",
+      "Tú eres mi lugar favorito para quedarme.",
+      "Donde tú estás, yo quiero estar.",
+      "Eres mi principio sin final.",
+      "Tu felicidad es mi plan de vida.",
+      "Somos la suma que siempre quiero repetir.",
+      "Te elijo mil veces más.",
+      "Eres mi mejor casualidad convertida en destino.",
+      "Quiero que lo nuestro sea para siempre.",
+      "Eres el corazón de mis días.",
+      "Tu amor hace bonita mi rutina.",
+      "Mary, contigo todo vale la pena."
+    ];
+
+    // ===== Helpers y UI =====
+    function randomFrase(){
+      return frases[Math.floor(Math.random()*frases.length)];
+    }
+    function pintarFrase(el, f){
+      el.innerHTML = `<span class="tag">para ti</span>` + f;
+    }
+    // pintar frase inicial
+    pintarFrase(fraseActual, randomFrase());
+
+    // Mostrar todas las frases en tarjetas
+    frases.forEach((f,i)=>{
+      const div=document.createElement('div'); div.className='frase';
+      div.innerHTML=`<span class="tag">#${i+1}</span>${f}`; lista.appendChild(div);
+    });
+
+    // ===== Botón de frase rápido (muestra debajo del botón y en la tarjeta principal) =====
+    phraseBtn.addEventListener('click', ()=>{
+      const f = randomFrase();
+      randomPhraseP.textContent = f;
+      pintarFrase(fraseActual, f);
+    });
+
+    // ===== Música: play / pause (un solo listener robusto) =====
+    playBtn.addEventListener('click', async () => {
+      try{
+        if (!song) throw new Error('Audio no encontrado');
+        if (song.paused){
+          await song.play(); // user gesture (click) permite reproducir
+          playBtn.textContent = '⏸️ Pausar canción';
+        } else {
+          song.pause();
+          playBtn.textContent = '▶️ Reproducir canción';
+        }
+      } catch(err){
+        console.error('Error reproducir audio:', err);
+        alert('No se pudo reproducir la canción. Verifica que dedica.mp3 esté en la misma carpeta que este archivo.');
+      }
+    });
+    // Mantener texto del botón sincronizado si se pausa/termina desde controles del navegador
+    song.addEventListener('pause', ()=> playBtn.textContent = '▶️ Reproducir canción');
+    song.addEventListener('play', ()=> playBtn.textContent = '⏸️ Pausar canción');
+
+    // ===== Corazones flotantes de fondo =====
+    function spawnHearts(){
+      for(let i=0;i<18;i++){
+        const h=document.createElement('div');
+        h.className='heart';
+        const size = 10+Math.random()*16;
+        h.style.width=h.style.height=size+'px';
+        const hue = 330+Math.random()*40;
+        h.style.background=`hsl(${hue} 90% 70%)`;
+        h.style.left=Math.random()*100+'%';
+        const dur = 10+Math.random()*18;
+        h.style.animationDuration=dur+'s';
+        h.style.bottom='-20vh';
+        floating.appendChild(h);
+      }
+    }
+    spawnHearts(); setInterval(()=>{floating.innerHTML='';spawnHearts()},16000);
+
+    // ===== Ruleta =====
+    function ruleta(){
+      const out = document.getElementById('ruletaOut');
+      out.textContent='';
+      let t=0, rounds=18;
+      const spin=setInterval(()=>{
+        out.textContent = '💗 ' + randomFrase();
+        if(++t>rounds){clearInterval(spin);}
+      },100);
+    }
+
+    // ===== Quiz =====
+    function calificar(){
+      const out=document.getElementById('quizOut');
+      if(out) out.textContent='¡Perfecto! Conoces mi corazón. Resultado: 100/100 💯';
+    }
+
+    // ===== Juego: Atrapa corazones =====
+    let score=0, timeLeft=0, timerId=null, spawnId=null;
+    function updateScore(){ document.getElementById('score').textContent = score; }
+    function updateTime(){ const el = document.getElementById('timeLeft'); if(el) el.textContent = timeLeft; }
+
+    function startGame(){
+      if(!game) return;
+      game.innerHTML=''; score=0; timeLeft=30; updateScore(); updateTime();
+      timerId = setInterval(()=>{ timeLeft--; updateTime(); if(timeLeft<=0) endGame(); },1000);
+      spawnId = setInterval(spawnHeart,600);
+    }
+    function endGame(){
+      clearInterval(timerId); clearInterval(spawnId);
+      const end=document.createElement('div');
+      end.style.position='absolute'; end.style.inset='0'; end.style.display='grid';
+      end.style.placeItems='center'; end.style.background='rgba(255,255,255,.7)';
+      end.style.fontWeight='800'; end.style.fontSize='20px';
+      end.textContent=`¡Tiempo! Puntaje: ${score}`;
+      game.appendChild(end);
+    }
+    function spawnHeart(){
+      const h=document.createElement('div');
+      h.textContent='❤'; h.style.position='absolute'; h.style.fontSize=(16+Math.random()*26)+'px';
+      h.style.left=Math.random()*90+'%'; h.style.top='-30px';
+      h.style.userSelect='none'; h.style.cursor='pointer';
+      const duration=2500+Math.random()*2500;
+      const start=performance.now();
+      function down(ts){
+        const p=(ts-start)/duration; if(p>=1){h.remove();return}
+        h.style.top=(p*100)+'%'; requestAnimationFrame(down);
+      }
+      requestAnimationFrame(down);
+      h.addEventListener('click',()=>{
+        score++; updateScore(); h.remove(); sparkle(h);
+      });
+      game.appendChild(h);
+    }
+    function sparkle(el){
+      const s=document.createElement('div'); s.textContent='✨';
+      s.style.position='absolute'; s.style.left=el.style.left; s.style.top=el.style.top; game.appendChild(s);
+      setTimeout(()=>s.remove(),400);
+    }
+
+    // ===== Carta: máquina de escribir =====
+    const cartaTexto = `Mary,\n\nGracias por estos 6 meses que me cambian el día y el destino.\nMe encanta crecer contigo, reír contigo y soñar contigo.\nPrometo cuidar lo que somos: un equipo bonito.\n\nTe quiero hoy, mañana y todos los días.`;
+    function typeLetter(){
+      const box=document.getElementById('carta');
+      if(!box) return;
+      box.innerHTML='<p></p>';
+      const p=box.querySelector('p');
+      let i=0; const speed=26;
+      const int=setInterval(()=>{ p.textContent=cartaTexto.slice(0,++i); if(i>=cartaTexto.length) clearInterval(int); },speed);
+    }
+    typeLetter();
+
+    // ===== Footer timer =====
+    let secs=0; setInterval(()=>{ secs++; const t=document.getElementById('timer'); if(t) t.textContent = 'juntos en esta página: '+secs+'s'; },1000);
+  </script>
+</body>
+</html>
